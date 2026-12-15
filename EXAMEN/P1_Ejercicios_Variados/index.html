@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P1 - Ejercicios Variados · Shin Chan</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main class="contenedor">
+      <a href="../index.html"><div class="volver">← Volver al índice</div></a>
+
+      <header class="cabecera cabecera--interior">
+        <img
+          class="logo"
+          src="../img/logo.webp"
+          alt="Logo de Crayon Shin-chan"
+        />
+        <span class="sello sello--rojo">P1 · Ejercicios Variados</span>
+        <h1>Ejercicios Variados de JavaScript</h1>
+        <p class="subtitulo">
+          Completa los archivos <code>p1.js</code> a <code>p8.js</code> dentro
+          de <code>P1_Ejercicios_Variados/</code> y comprueba los resultados en
+          la consola o en los paneles de esta página.
+        </p>
+        <nav class="indice-preguntas" aria-label="Ir a una pregunta">
+          <a href="#ambito">1. Ámbito</a>
+          <a href="#valores">2. Valores por defecto</a>
+          <a href="#selectores">3. Selectores</a>
+          <a href="#notas">4. Notas</a>
+          <a href="#cesta">5. Cesta</a>
+          <a href="#objetos">6. Objetos</a>
+          <a href="#ruta">7. Ruta</a>
+          <a href="#radio">8. Radio</a>
+        </nav>
+      </header>
+
+      <article class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3 id="ambito">Pregunta 1 — Ámbito y declaraciones</h3>
+            <p class="salida-pregunta"><code>p1.js</code> · Salida: consola</p>
+            <p>
+              Completa los huecos (<code>___</code>) y responde razonando dentro
+              del comentario. Para <code>mensaje</code> se acepta cualquier
+              declaración que limite su ámbito al bloque del <code>for</code>.
+            </p>
+            <p>
+              Hasta que sustituyas los <code>___</code>, es normal que este
+              archivo muestre un error de sintaxis en la consola. Puedes
+              trabajar en las demás preguntas.
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/chocobi.png"
+            alt="Caja real de Chocobi"
+          />
+        </div>
+        <pre>
+___ protagonista = "Shinnosuke"; // No debe poder reasignarse nunca
+
+function contarChocobis() {
+  for (___ i = 0; i &lt; 3; i++) {   // Debe seguir existiendo en el console.log("1:") tras el for
+    ___ mensaje = "Chocobi " + i; // Solo debe existir dentro del bloque for
+  }
+
+  console.log("1:", i);
+  // console.log("2:", mensaje); // Línea A
+}
+
+contarChocobis();
+
+// console.log("3:", i);       // Línea B
+// protagonista = "Kazama";    // Línea C</pre
+        >
+      </article>
+
+      <article class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3 id="valores">Pregunta 2 — Valores por defecto</h3>
+            <p class="salida-pregunta"><code>p2.js</code> · Salida: consola</p>
+            <p>
+              Crea una función
+              <code>presentarPersonaje(nombre, clase, comidaFavorita)</code> con
+              estos valores por defecto:
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/nevado.png"
+            alt="Nevado"
+          />
+        </div>
+        <ul>
+          <li><code>nombre</code>: <code>"Shinnosuke"</code></li>
+          <li><code>clase</code>: <code>"Girasoles"</code></li>
+          <li><code>comidaFavorita</code>: <code>"Chocobi"</code></li>
+        </ul>
+        <p>
+          Debe devolver:
+          <code
+            >"Hola, soy &lt;nombre&gt;, voy a la clase &lt;clase&gt; y me
+            encanta comer &lt;comidaFavorita&gt;."</code
+          >
+        </p>
+        <p>Indica en un comentario qué devuelve al ejecutar:</p>
+        <ol>
+          <li><code>presentarPersonaje()</code></li>
+          <li><code>presentarPersonaje("Kazama", "Girasoles")</code></li>
+          <li>
+            <code>presentarPersonaje("Nevado", undefined, "croquetas")</code>
+          </li>
+        </ol>
+      </article>
+
+      <article class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3 id="selectores">Pregunta 3 — Selectores del DOM</h3>
+            <p class="salida-pregunta">
+              <code>p3.js</code> · Salida: página y consola
+            </p>
+            <p>
+              Resuelve los 4 apartados sobre la sección siguiente.
+              <strong>Condición obligatoria:</strong> debes utilizar un método
+              de selección del DOM distinto en cada apartado (no se puede
+              repetir ninguno).
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/kaza.webp"
+            alt="Kazama"
+          />
+        </div>
+
+        <!-- No añadas otros <h2> en esta página: este debe ser el único para la Pregunta 3 -->
+        <section id="guarderia">
+          <h2>Guardería Futaba</h2>
+          <p class="alumno">Shinnosuke</p>
+          <p class="alumno destacado">Kazama</p>
+          <p class="alumno" n-faltas="3">Nené</p>
+        </section>
+
+        <ol>
+          <li>
+            Selecciona la sección completa de la guardería y cambia su color de
+            fondo (<code>style.backgroundColor</code>) al rosa de Nené
+            (<code>"#f39eb6"</code>).
+          </li>
+          <li>
+            Selecciona el encabezado y cambia su texto a
+            <code>"Ejército de Kasukabe"</code>.
+          </li>
+          <li>
+            Selecciona todos los alumnos y muestra por consola cuántos son.
+          </li>
+          <li>
+            Selecciona únicamente a la alumna que tiene el atributo
+            <code>n-faltas="3"</code> y muestra su nombre por consola.
+          </li>
+        </ol>
+      </article>
+
+      <article class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3 id="notas">Pregunta 4 — Notas de dibujo</h3>
+            <p class="salida-pregunta"><code>p4.js</code> · Salida: consola</p>
+            <p>
+              La señorita Yoshinaga ya tiene las notas numéricas del examen de
+              dibujo, pero le falta indicar si cada alumno está
+              <code>"Aprobado"</code> o <code>"Suspenso"</code>:
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/yoshinaga.png"
+            alt="Señorita Yoshinaga"
+          />
+        </div>
+        <ol>
+          <li>
+            Crea un nuevo array llamado <code>notasCorregidas</code> sin
+            modificar <code>notas</code> ni sus objetos. En la copia de cada
+            alumno, añade la propiedad <code>resultado</code>:
+            <code>"Aprobado"</code> si su nota es 5 o superior y
+            <code>"Suspenso"</code> si es inferior a 5.
+          </li>
+          <li>
+            Recorre <code>notasCorregidas</code> con un bucle para mostrar por
+            consola todas las propiedades y todos sus valores de cada alumno.
+          </li>
+        </ol>
+      </article>
+
+      <article class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3 id="cesta">Pregunta 5 — Mini ejercicio: Cesta de la compra</h3>
+            <p class="salida-pregunta"><code>p5.js</code> · Salida: consola</p>
+            <p>
+              Misae está pagando la compra de la familia Nohara en el
+              supermercado de Kasukabe. Escribe un pequeño script que:
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/misae.png"
+            alt="Misae Nohara"
+          />
+        </div>
+        <ol>
+          <li>
+            Imprima cada producto junto con su subtotal (<code
+              >precio * cantidad</code
+            >).
+          </li>
+          <li>Calcule el total de la compra.</li>
+          <li>
+            Si el total supera los <code>20 €</code>, aplique un
+            <code>10 %</code> de descuento (cupón de oferta).
+          </li>
+          <li>Muestre el total final a pagar.</li>
+        </ol>
+      </article>
+
+      <article class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3 id="objetos">Pregunta 6 — Copia y actualización de objeto</h3>
+            <p class="salida-pregunta"><code>p6.js</code> · Salida: consola</p>
+            <p>
+              A partir de <code>shinChan</code>, crea un objeto nuevo llamado
+              <code>ultraheroeShinChan</code> (sin modificar el original) que:
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/ultraheroe.png"
+            alt="Ultrahéroe"
+          />
+        </div>
+        <ul>
+          <li>Conserve el resto de propiedades,</li>
+          <li>
+            Cambie <code>traje</code> a <code>"traje de Ultrahéroe"</code>,
+          </li>
+          <li>Añada la propiedad <code>poder: "Rayo Ultrahéroe"</code>.</li>
+        </ul>
+        <p>
+          Comprueba que <code>shinChan.traje</code> sigue valiendo
+          <code>"camiseta roja"</code>.
+        </p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3 id="ruta">Pregunta 7 — Ruta del autobús escolar</h3>
+            <p class="salida-pregunta"><code>p7.js</code> · Salida: página</p>
+            <p>
+              Completa <code>prepararRuta(zona)</code>. Recibe el nombre de una
+              zona, por ejemplo <code>"Norte"</code>, y prepara la ruta del
+              autobús:
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/autobus_futaba.jpg"
+            alt="Autobús escolar de la Guardería Futaba"
+          />
+        </div>
+
+        <ol>
+          <li>
+            Quédate únicamente con las paradas de la zona elegida que aún no
+            hayan sido recogidas.
+          </li>
+          <li>
+            Ordénalas de menor a mayor según su <code>orden</code> numérico, sin
+            modificar <code>paradasBus</code>.
+          </li>
+          <li>
+            Devuelve <code>{ paradas, ninos }</code>: los nombres de las paradas
+            en ese orden y el total de niños que hay que recoger. Si no quedan
+            paradas, devuelve <code>{ paradas: [], ninos: 0 }</code>.
+          </li>
+          <li>
+            Al pulsar <strong>Preparar ruta</strong>, lee el valor de
+            <code>#zona</code>, llama a la función y muestra los nombres y el
+            total en <code>#salida-ruta</code>.
+          </li>
+        </ol>
+
+        <div class="acciones">
+          <label for="zona">Zona</label>
+          <select id="zona">
+            <option>Norte</option>
+            <option>Sur</option>
+            <option>Oeste</option>
+          </select>
+          <button id="probar-ruta">Preparar ruta</button>
+        </div>
+        <pre id="salida-ruta" aria-live="polite">Aquí aparecerá la ruta.</pre>
+
+        <p><strong>Comprueba tu solución:</strong></p>
+        <ul>
+          <li>
+            <strong>Norte</strong> → paradas <code>"Casa de Shinnosuke"</code>,
+            <code>"Parque de Kasukabe"</code>, en ese orden;
+            <code>5</code> niños.
+          </li>
+          <li>
+            <strong>Sur</strong> → solo <code>"Estación de Kasukabe"</code>;
+            <code>4</code> niños.
+          </li>
+          <li><strong>Oeste</strong> → lista vacía y <code>0</code> niños.</li>
+        </ul>
+        <p>
+          <strong>Pista opcional:</strong> para comprobar que la ruta no ha
+          cambiado el orden original, después de llamar a
+          <code>prepararRuta</code> recorre <code>paradasBus</code> y muestra el
+          nombre de cada parada con <code>console.log</code>. Deben aparecer las
+          cuatro, en el mismo orden que en <code>p7.js</code>.
+        </p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3 id="radio">Pregunta 8 — Radio de la Guardería Futaba</h3>
+            <p class="salida-pregunta"><code>p8.js</code> · Salida: página</p>
+            <p>
+              La radio escolar del Ejército de Kasukabe recibe grabaciones con
+              nombres inconsistentes. Necesita mostrar una etiqueta legible sin
+              cambiar el texto original del archivo.
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/radio_futaba.jpg"
+            alt="Radio y música de Shin Chan"
+          />
+        </div>
+
+        <p>
+          Completa <code>prepararEtiqueta(nombreArchivo)</code> siguiendo estas
+          reglas:
+        </p>
+        <ol>
+          <li>
+            Quita los espacios del principio y del final del nombre de archivo.
+            El último punto separa el título de la extensión; los puntos
+            anteriores forman parte del título.
+          </li>
+          <li>
+            Solo se admiten las extensiones <code>MP3</code> y <code>WAV</code>,
+            sin distinguir mayúsculas y minúsculas. Si falta la extensión o no
+            se admite, devuelve <code>"Formato no admitido"</code>.
+          </li>
+          <li>
+            En el título, cambia cada guion bajo (<code>_</code>) por un
+            espacio, pasa el texto a minúsculas y quita los espacios del
+            principio y del final. Si queda vacío, devuelve
+            <code>"Falta el título"</code>.
+          </li>
+          <li>
+            Devuelve la etiqueta con el formato <code>título · EXTENSIÓN</code>:
+            la extensión en mayúsculas y un espacio a cada lado del punto
+            central.
+          </li>
+        </ol>
+        <p>
+          Al pulsar <strong>Preparar etiqueta</strong>, lee el valor de
+          <code>#archivo</code> y muestra lo que devuelve la función en
+          <code>#salida-radio</code>. Conserva el valor original del campo.
+        </p>
+
+        <div class="acciones">
+          <label for="archivo">Nombre del archivo</label>
+          <input id="archivo" value="  HIMNO_KASUKABE.MP3  " />
+          <button id="probar-radio">Preparar etiqueta</button>
+        </div>
+        <pre id="salida-radio" aria-live="polite">
+Aquí aparecerá la etiqueta.</pre
+        >
+
+        <p><strong>Comprueba tu solución:</strong></p>
+        <ul>
+          <li>
+            <code class="con-espacios">" HIMNO_KASUKABE.MP3 "</code> →
+            <code>"himno kasukabe · MP3"</code>
+          </li>
+          <li>
+            <code>"CASITA.DE.NEVADO.wav"</code> →
+            <code>"casita.de.nevado · WAV"</code> (los primeros puntos forman
+            parte del título)
+          </li>
+          <li>
+            <code>"chocobi.mp3.txt"</code> →
+            <code>"Formato no admitido"</code> (solo se aceptan
+            <code>MP3</code> y <code>WAV</code>)
+          </li>
+          <li><code>"___.wav"</code> → <code>"Falta el título"</code></li>
+        </ul>
+      </article>
+    </main>
+
+    <script src="./p1.js"></script>
+    <script src="./p2.js"></script>
+    <script src="./p3.js"></script>
+    <script src="./p4.js"></script>
+    <script src="./p5.js"></script>
+    <script src="./p6.js"></script>
+    <script src="./p7.js"></script>
+    <script src="./p8.js"></script>
+  </body>
+</html>

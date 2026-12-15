@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P3 - Formulario Guardería Futaba · Shin Chan</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main class="contenedor">
+      <a href="../index.html"> <div class="volver">← Volver al índice</div></a>
+
+      <header class="cabecera cabecera--interior">
+        <img
+          class="logo"
+          src="../img/logo.webp"
+          alt="Logo de Crayon Shin-chan"
+        />
+        <span class="sello">P3 · Formularios HTML5</span>
+        <h1>Matrícula en la Guardería Futaba</h1>
+        <p class="subtitulo">
+          Crea el formulario de matrícula eligiendo las etiquetas y atributos de
+          validación nativa HTML5 más adecuados, y muestra por consola el objeto
+          que se enviaría al servidor.
+        </p>
+        <img
+          class="escena-banner"
+          src="../img/escuela_futaba.jpg"
+          alt="Fachada de la Guardería Futaba"
+        />
+      </header>
+
+      <section class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3>Requisitos del formulario</h3>
+            <p>
+              Construye el formulario aquí abajo (en este HTML) y conéctalo en
+              <code>script.js</code>.
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/director.png"
+            alt="Director de la Guardería Futaba"
+          />
+        </div>
+
+        <ul>
+          <li>
+            <strong>Nombre completo:</strong> obligatorio, entre 5 y 50
+            caracteres.
+          </li>
+          <li>
+            <strong>Edad:</strong> obligatoria, en años enteros, entre 3 y 5,
+            ambos incluidos.
+          </li>
+          <li>
+            <strong>Dirección:</strong> campo de texto libre, obligatorio,
+            máximo 50 caracteres.
+          </li>
+          <li>
+            <strong>Teléfono de contacto:</strong> obligatorio, exactamente 9
+            dígitos numéricos mediante expresión regular.
+          </li>
+          <li>
+            <strong>Preferencia de clase (selección única obligatoria):</strong>
+            Rosas (prof. Ume Matsuzaka), Girasoles (prof. Midori Yoshinaga) y
+            Cerezos (prof. Masumi Ageo).
+          </li>
+          <li>
+            <strong>Alérgenos (selección múltiple opcional):</strong> por
+            ejemplo Leche, Huevos, Frutos secos, Gluten.
+          </li>
+          <li>
+            Asocia cada campo a una etiqueta visible que siga identificándolo
+            después de escribir. Usa <code>placeholder</code> para ejemplos de
+            entrada.
+          </li>
+          <li>
+            Incluye un botón de envío (<code>submit</code>) y otro de reinicio
+            (<code>reset</code>).
+          </li>
+          <li>
+            <strong>Al enviar:</strong> usa validación nativa HTML5 (sin enviar
+            a ningún backend), evita la recarga de la página en
+            <code>script.js</code> y muestra por consola
+            (<code>console.log</code>) el objeto con todos los datos que se
+            deberían enviar.
+          </li>
+        </ul>
+        <p>
+          <strong>Comprueba tu solución:</strong> completa una ficha válida con
+          el teléfono <code>012345678</code> y marca dos alérgenos. Al enviarla,
+          comprueba en la consola que el teléfono conserva el cero inicial y que
+          aparecen los dos alérgenos.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h3>Ficha de inscripción</h3>
+        <!-- Construye aquí tu <form> con validación HTML5 -->
+        <form id="formulario">
+          <label for="nombre">Nombre completo</label>
+          <input
+            type="text"
+            required
+            id="nombre"
+            name="nombre"
+            placeholder="Susana Martinez"
+            minlength="5"
+            maxlength="50"
+          />
+          <br />
+
+          <label for="edad">Edad</label>
+          <input
+            type="number"
+            required
+            id="edad"
+            name="edad"
+            min="3"
+            max="5"
+            placeholder="4"
+          />
+          <br />
+
+          <label for="direccion">Dirección</label>
+          <textarea
+            required
+            maxlength="50"
+            id="direccion"
+            name="direccion"
+            placeholder="Calle Okinawua n13"
+          ></textarea>
+          <br />
+
+          <label for="telefono">Teléfono de contacto</label>
+          <input
+            type="tel"
+            required
+            maxlength="9"
+            placeholder="123456789"
+            id="telefono"
+            name="telefono"
+          />
+          <br />
+
+          <fieldset>
+            <legend>Preferencia de clase</legend>
+
+            <label for="clase">
+              <input
+                type="radio"
+                id="clase"
+                name="clase"
+                value="rosas"
+                checked
+              />
+              Rosas (prof. Ume Matsuzaka)</label
+            >
+
+            <label for="clase">
+              <input type="radio" name="clase" id="clase" value="girasoles" />
+              Girasoles (prof. Midori Yoshinaga)</label
+            >
+
+            <label for="clase">
+              <input type="radio" name="clase" id="clase" value="cerezos" />
+              Cerezos (prof. Masumi Ageo)</label
+            >
+          </fieldset>
+
+          <fieldset>
+            <legend>Alérgenos</legend>
+
+            <label>
+              <input type="checkbox" name="alergenos" value="leche" />
+              Leche
+            </label>
+
+            <label>
+              <input type="checkbox" name="alergenos" value="huevos" />
+              Huevos
+            </label>
+
+            <label>
+              <input type="checkbox" name="alergenos" value="frutos_secos" />
+              Frutos secos
+            </label>
+
+            <label>
+              <input type="checkbox" name="alergenos" value="gluten" />
+              Gluten
+            </label>
+          </fieldset>
+          <button type="submit">Enviar</button>
+          <button type="reset">Reiniciar</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

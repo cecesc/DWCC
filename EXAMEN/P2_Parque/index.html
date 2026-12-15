@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P2 - Parque de Kasukabe · Shin Chan</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main class="contenedor">
+      <a href="../index.html"><div class="volver">← Volver al índice</div></a>
+
+      <header class="cabecera cabecera--interior">
+        <img
+          class="logo"
+          src="../img/logo.webp"
+          alt="Logo de Crayon Shin-chan"
+        />
+        <span class="sello sello--verde">P2 · DOM y Eventos</span>
+        <h1>Niños en el Parque de Kasukabe</h1>
+        <p class="subtitulo">
+          Controla cuántos niños de la clase de los Girasoles están en su casa y
+          cuántos han llegado al parque de Kasukabe partiendo del array local de
+          <code>script.js</code>.
+        </p>
+        <img
+          class="escena-banner"
+          src="../img/parque_kasukabe.jpg"
+          alt="Parque de Kasukabe"
+        />
+      </header>
+
+      <section class="panel">
+        <div class="panel-top">
+          <div class="panel-titulo">
+            <h3>Tu encargo (en <code>script.js</code>)</h3>
+            <p>
+              En la plantilla ya están seleccionados el contenedor de tarjetas,
+              el botón de llegada y los dos contadores. Puedes usar esas cuatro
+              constantes directamente.
+            </p>
+            <p>
+              Todas las imágenes están unificadas en la carpeta
+              <code>../img/</code>.
+            </p>
+          </div>
+          <img
+            class="ilustracion-pregunta"
+            src="../img/shin.webp"
+            alt="Shinnosuke"
+          />
+        </div>
+        <ol>
+          <li>
+            Parte del array de objetos <code>girasoles</code> definido en
+            <code>script.js</code>. Al cargar la página todos están en casa, por
+            lo que los contadores deben mostrar inicialmente <code>5</code> en
+            casa y <code>0</code> en el parque.
+          </li>
+          <li>
+            Al pulsar <strong>¡Un niño llega al parque!</strong>, elige
+            aleatoriamente a uno de los niños que aún esté en casa, márcalo como
+            en el parque y crea su tarjeta dentro de
+            <code>.tarjetas-container</code> (si ya están los 5 en el parque, no
+            hace nada o deshabilita el botón).
+          </li>
+          <li>
+            Cada tarjeta debe tener un botón <strong>Volver a casa</strong>. Al
+            pulsarlo, marca al niño como en casa y elimina su tarjeta de
+            <code>.tarjetas-container</code>. Podrá volver al parque más
+            adelante.
+          </li>
+          <li>
+            Mantén actualizados en todo momento los contadores
+            <code>.contador-casa</code> y <code>.contador-parque</code>.
+          </li>
+        </ol>
+        <p>
+          <strong>Ayuda para el paso 2: elegir un elemento al azar.</strong>
+          Imagina una lista de canciones. Puedes usar esta fórmula para elegir
+          una posición de cualquier lista que tenga al menos un elemento:
+        </p>
+        <pre>
+const canciones = ["Sol", "Luna", "Mar"];
+const indice = Math.floor(Math.random() * canciones.length);
+console.log(canciones[indice]);</pre
+        >
+        <p>
+          <code>Math.random()</code> da un número desde 0 hasta 1, sin llegar a
+          1. Si da <code>0.8</code>, al multiplicarlo por las 3 canciones
+          obtenemos <code>2.4</code>. <code>Math.floor</code> redondea hacia
+          abajo: el índice es <code>2</code> y sale «Mar». Así pueden salir los
+          índices 0, 1 o 2, pero nunca 3. Si la lista está vacía, no hay nada
+          que elegir.
+        </p>
+        <p>Estructura esperada para cada tarjeta:</p>
+        <pre>
+&lt;div class="tarjeta"&gt;
+  &lt;img src="../img/shin.webp" alt="Shinchan" /&gt;
+  &lt;p&gt;Shinchan&lt;/p&gt;
+  &lt;button type="button" aria-label="Volver a casa: Shinchan"&gt;Volver a casa&lt;/button&gt;
+&lt;/div&gt;</pre
+        >
+        <p>
+          <strong>Comprueba el regreso con teclado:</strong> con varias tarjetas
+          en pantalla, usa Tab para llegar a «Volver a casa» en una tarjeta
+          intermedia y pulsa Enter. Solo debe volver ese niño y ambos contadores
+          deben actualizarse.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="contadores-container">
+          <span class="contador-grupo"
+            >En casa: <span class="contador-casa">0</span></span
+          >
+          <span class="contador-grupo"
+            >En el parque: <span class="contador-parque">0</span></span
+          >
+        </div>
+
+        <div class="tarjetas-container"></div>
+
+        <button class="boton-parque">¡Un niño llega al parque!</button>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
