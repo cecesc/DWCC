@@ -12,16 +12,17 @@
 
   // 1. Crea `notasCorregidas` sin modificar `notas` ni sus objetos. Añade a cada copia
   //    la propiedad `resultado`:  si la nota es 5 o superior; "Suspenso" si es inferior.
-  const notasCorregidas = notas;
-
-  if (notasCorregidas.notas >= 5) {
-    notasCorregidas.forEach(notasCorregidas.push("resultado: 'Aprobado'"));
-  } else {
-    notasCorregidas.forEach(notasCorregidas.push("resultado: 'Suspenso'"));
-  }
+  const notasCorregidas = notas.map((alumne) => ({
+    ...alumne, 
+    resultado: alumne.nota >= 5 ? "Aprobado" : "Suspenso",
+  })) ;
 
   // 2. Recorre `notasCorregidas` con un bucle para mostrar todas las propiedades y valores de cada alumno.
-  for (const notas of notasCorregidas) {
-    console.log(notas);
-  }
+    notasCorregidas.forEach((alumne) => {
+      console.log(`nombre: ${alumne.nombre}`);
+      console.log(`nota: ${alumne.nota}`);
+      console.log(`resultado: ${alumne.resultado}`);
+
+    });
+
 })();

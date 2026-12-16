@@ -9,7 +9,16 @@
 
   function prepararRuta(zona) {
     // Devuelve { paradas, ninos } para esta zona sin modificar paradasBus.
-  }
+    //filter
+    const paradasFiltradas = paradasBus.filter((item) => item.zona === zona && !item.recogido)
+    //sort
+    .sort((a, b) => a.orden - b.orden);
+    //reduce?
+    const paradas = paradasFiltradas.map((item) => item.parada);
+    const ninos = paradasFiltradas.reduce((total, item) => total + item.ninos, 0);
+  return { paradas, ninos };
 
+  }
+  console.log()
   // Al pulsar #probar-ruta, lee #zona, llama a prepararRuta y muestra el resultado en #salida-ruta.
 })();

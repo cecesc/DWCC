@@ -14,4 +14,12 @@
   // - Cambie `traje` a "traje de Ultrahéroe",
   // - Añada la propiedad `poder: "Rayo Ultrahéroe"`.
   // Comprueba que `shinChan.traje` sigue valiendo "camiseta roja".
+    const ultraheroeShinChan = {
+    ...shinChan,
+    traje: "traje de Ultrahéroe",
+    poder: "Rayo Ultrahéroe",
+  };
+
+  console.log(ultraheroeShinChan);
+  console.log("Traje Original", shinChan.traje);
 })();

@@ -31,6 +31,7 @@ function actualizarContadores() {
   contadorParque.textContent = enParque;
   //actualizar en el DOM el contador de alumnes en casa
   contadorCasa.textContent = enCasa;
+  botonLlegada.disabled = enParque === girasoles.length;
 }
 
 
@@ -43,23 +44,35 @@ function actualizarContadores() {
   */
 function crearTarjeta(alumne) {
   const tarjeta = document.createElement("div");
-  tarjeta.classList.add("tarjeta");
+  tarjeta.className = "tarjeta";
 
-  tarjeta.innerHTML= `
-    <img src="../img/shin.webp" alt="Shinchan" />
-    <p>Shinchan</p>
-    <button type="button" aria-label="Volver a casa: Shinchan"> Volver a casa </button>
-  `;
+  const imagen = document.createElement("img");
+  imagen.src = alumne.img;
+  imagen.alt = alumne.nombre;
 
-  boton
-  const botonVolver = tarjeta.querySelector("button");
-  botonVolver.addEventListener("click", () => {
-    unAlumneVuelveACasa(alumne, tarjeta);
+  const nombre = document.createElement("p");
+  nombre.textContent = alumne.nombre;
+
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.setAttribute("aria-label", `Volver a casa: ${alumne.nombre}`);
+  boton.textContent = "Volver a casa";
+
+  boton.addEventListener("click", () => {
+    alumne.enParque = false;
+    tarjeta.remove();
     actualizarContadores();
   });
+
+  tarjeta.append(imagen, nombre, boton);
   return tarjeta;
 }
 
+
+
+
+botonLlegada.addEventListener("click", () => {});
+actualizarContadores();
 
 function unAlumneVuelveACasa() {
   //Cuando escucho el listener de cada tarjeta:
@@ -69,9 +82,8 @@ function unAlumneVuelveACasa() {
   tarjeta.remove();
   //3. actualizarContadores
   actualizarContadores();
-
-
 }
+
 
 
 function unAlumneVuelveAlParque() {
@@ -90,11 +102,18 @@ function unAlumneVuelveAlParque() {
   alumne.enParque = true;
 
   //4. crearTarjeta
-  
+    const tarjeta = crearTarjeta(alumne);
+
   //5. append del alumne
+    contenedor.appendChild(tarjeta);
+
   //6. actualizarContadores
+    actualizarContadores();
+
 }
 
-//botonLlegada.addEventListener()
+
+
+botonLlegada.addEventListener("click", unAlumneVuelveAlParque);
 
 actualizarContadores();
